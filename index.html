@@ -19,5 +19,5 @@ footer{max-width:760px;margin:18px auto 30px;padding:0 16px;text-align:center;co
 let L=[],cur='ทั้งหมด';
 function show(){g.innerHTML=L.filter(p=>cur=='ทั้งหมด'||p.tag==cur).map(p=>`<a class="c" href="${p.url}" target="_blank" rel="noopener sponsored nofollow"><img loading="lazy" src="${p.img}" alt=""><div class="n">${p.name}</div><div class="b">ดูที่ Shopee</div></a>`).join('');
 t.innerHTML=['ทั้งหมด',...new Set(L.map(p=>p.tag))].map(x=>`<button class="${x==cur?'on':''}" onclick="cur='${x}';show()">${x=='ทั้งหมด'?x:'#'+x}</button>`).join('')}
-fetch('products.json').then(r=>r.json()).then(l=>{L=l;show()})
+fetch('products.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(l=>{L=l;show()})
 </script></body></html>
