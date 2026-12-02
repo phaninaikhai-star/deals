@@ -3,6 +3,7 @@
 <style>
 :root{--o:#ee4d2d}*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans Thai","Leelawadee UI",system-ui,sans-serif;background:#fff7f4;color:#222}
 header{text-align:center;padding:28px 16px 10px}h1{margin:0;font-size:1.5rem;color:var(--o)}header p{margin:6px 0 0;color:#666;font-size:.95rem}
+.t{display:flex;gap:8px;overflow-x:auto;padding:6px 12px;max-width:760px;margin:0 auto;scrollbar-width:none}.t button{flex:none;border:1px solid var(--o);background:#fff;color:var(--o);border-radius:99px;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer}.t button.on{background:var(--o);color:#fff}
 .g{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:760px;margin:12px auto;padding:0 12px}
 @media(min-width:640px){.g{grid-template-columns:repeat(3,1fr)}}
 a.c{display:block;background:#fff;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 2px 8px #0001;transition:transform .15s}a.c:active,a.c:hover{transform:scale(.98)}
@@ -11,8 +12,12 @@ a.c img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#eee
 footer{max-width:760px;margin:18px auto 30px;padding:0 16px;text-align:center;color:#888;font-size:.8rem;line-height:1.5}
 </style></head><body>
 <header><h1>🔥 ดีลเด็ดรายวัน</h1><p>แตะรูปสินค้าเพื่อไปดูที่ Shopee</p></header>
+<nav class="t" id="t"></nav>
 <main class="g" id="g"></main>
 <footer>#โฆษณา — เพจนี้มีลิงก์พันธมิตร (Shopee Affiliate) หากสั่งซื้อผ่านลิงก์ เพจอาจได้รับค่าคอมมิชชัน โดยราคาที่คุณจ่ายไม่เปลี่ยน<br>รายละเอียดและราคาเป็นไปตามหน้าร้านค้าบน Shopee</footer>
 <script>
-fetch('products.json').then(r=>r.json()).then(l=>{g.innerHTML=l.map(p=>`<a class="c" href="${p.url}" target="_blank" rel="noopener sponsored nofollow"><img loading="lazy" src="${p.img}" alt=""><div class="n">${p.name}</div><div class="b">ดูที่ Shopee</div></a>`).join('')})
+let L=[],cur='ทั้งหมด';
+function show(){g.innerHTML=L.filter(p=>cur=='ทั้งหมด'||p.tag==cur).map(p=>`<a class="c" href="${p.url}" target="_blank" rel="noopener sponsored nofollow"><img loading="lazy" src="${p.img}" alt=""><div class="n">${p.name}</div><div class="b">ดูที่ Shopee</div></a>`).join('');
+t.innerHTML=['ทั้งหมด',...new Set(L.map(p=>p.tag))].map(x=>`<button class="${x==cur?'on':''}" onclick="cur='${x}';show()">${x=='ทั้งหมด'?x:'#'+x}</button>`).join('')}
+fetch('products.json').then(r=>r.json()).then(l=>{L=l;show()})
 </script></body></html>
