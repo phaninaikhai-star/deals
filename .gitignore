@@ -1,0 +1,4 @@
+_*.jpg
+fetch*
+meta.json
+__pycache__
